@@ -1,0 +1,7 @@
+{
+    "secrets_driver": "aws",
+    "aws_region": "eu-west-1",
+    "aws_secret_name": "vss/prod/env",
+    "league_leaderboard_cycle": "weekly",
+    "league_force_current_period": false
+}

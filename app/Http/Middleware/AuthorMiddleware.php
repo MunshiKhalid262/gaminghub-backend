@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use App\Constants\Role;
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+use App\Helpers\ApiResponse;
+
+class AuthorMiddleware
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $user = $request->user('sanctum');
+
+        // Optimization: Eager load roles if not loaded
+        if ($user && !$user->relationLoaded('roles')) {
+            $user->load('roles');
+        }
+
+        if ($user && $user->hasRole(Role::AUTHOR)) {
+            return $next($request);
+        }
+
+        return ApiResponse::error(__('messages.access_denied_author'), 403);
+    }
+}
